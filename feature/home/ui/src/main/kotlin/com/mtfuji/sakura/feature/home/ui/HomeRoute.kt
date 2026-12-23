@@ -1,5 +1,6 @@
 package com.mtfuji.sakura.feature.home.ui
 
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -16,19 +17,28 @@ fun NavGraphBuilder.homeRoute(
     onShowSnackbar: (String) -> Unit,
 ) {
     composable<HomeRoute> {
-        val viewModel: HomeViewModel = koinViewModel()
-        val state by viewModel.state.collectAsStateWithLifecycle()
-        val context = LocalContext.current
-
-        ObserveAsEvents(viewModel.events) { event ->
-            when (event) {
-                is HomeEvent.ShowSnackbar -> onShowSnackbar(event.message.asString(context))
-            }
-        }
-
-        HomeScreen(
-            state = state,
-            onAction = viewModel::onAction,
+        HomeRoute(
+            onShowSnackbar = onShowSnackbar,
         )
     }
+}
+
+@Composable
+fun HomeRoute(
+    onShowSnackbar: (String) -> Unit,
+    viewModel: HomeViewModel = koinViewModel(),
+) {
+    val state by viewModel.state.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+
+    ObserveAsEvents(viewModel.events) { event ->
+        when (event) {
+            is HomeEvent.ShowSnackbar -> onShowSnackbar(event.message.asString(context))
+        }
+    }
+
+    HomeScreen(
+        state = state,
+        onAction = viewModel::onAction,
+    )
 }
