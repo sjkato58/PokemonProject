@@ -1,0 +1,4 @@
+<resources>
+    <string name="home_title">Pokémon</string>
+    <string name="home_retry">Retry</string>
+</resources>
