@@ -12,6 +12,10 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    lint {
+        configureProjectLint()
+    }
+
     compileOptions {
         val javaVersion = JavaVersion.toVersion(catalog.version("projectJvmTarget"))
         sourceCompatibility = javaVersion

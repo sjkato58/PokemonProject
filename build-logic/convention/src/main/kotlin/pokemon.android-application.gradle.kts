@@ -12,6 +12,12 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    lint {
+        configureProjectLint()
+        // Report on every module this app depends on, so :app:lintDebug covers the whole project.
+        checkDependencies = true
+    }
+
     compileOptions {
         val javaVersion = JavaVersion.toVersion(catalog.version("projectJvmTarget"))
         sourceCompatibility = javaVersion
