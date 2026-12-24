@@ -5,6 +5,7 @@ import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 
+@Suppress("SpreadOperator") // Android's string formatting only accepts varargs.
 sealed interface UiText {
     data class DynamicString(val value: String) : UiText
     data class StringResource(

@@ -1,0 +1,7 @@
+# Run by the detektScreens task on *Screen.kt files only.
+style:
+  ForbiddenImport:
+    active: true
+    imports:
+      - value: 'org.koin.*'
+        reason: 'inject ViewModels in the Route, not the Screen.'

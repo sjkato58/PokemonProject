@@ -1,0 +1,15 @@
+# Applied to every module under :domain.
+style:
+  ForbiddenImport:
+    active: true
+    imports:
+      - value: 'com.mtfuji.sakura.data.*'
+        reason: 'domain must not depend on data.'
+      - value: 'com.mtfuji.sakura.core.*'
+        reason: 'domain must not depend on core.'
+      - value: 'com.mtfuji.sakura.feature.*'
+        reason: 'domain must not depend on features.'
+      - value: 'android.*'
+        reason: 'domain is pure Kotlin.'
+      - value: 'androidx.*'
+        reason: 'domain is pure Kotlin.'

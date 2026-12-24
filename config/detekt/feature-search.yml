@@ -1,0 +1,4 @@
+# Features must not depend on each other: forbids every feature package except this one.
+style:
+  ForbiddenImport:
+    forbiddenPatterns: 'com\.mtfuji\.sakura\.feature\.(?!search\.).*'

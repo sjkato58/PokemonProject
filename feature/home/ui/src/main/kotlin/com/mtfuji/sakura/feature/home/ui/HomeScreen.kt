@@ -25,6 +25,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -96,9 +97,10 @@ private fun PokemonList(state: HomeState, onAction: (HomeAction) -> Unit) {
             lastVisible != null && lastVisible >= layoutInfo.totalItemsCount - LOAD_MORE_THRESHOLD
         }
     }
+    val currentOnAction by rememberUpdatedState(onAction)
     // Keyed on the size too, so a page too short to fill the screen still triggers the next one.
     LaunchedEffect(isNearEnd, state.pokemon.size) {
-        if (isNearEnd) onAction(HomeAction.OnListEndReached)
+        if (isNearEnd) currentOnAction(HomeAction.OnListEndReached)
     }
 
     LazyColumn(

@@ -40,6 +40,7 @@ suspend inline fun <reified T> HttpClient.safeGet(
     Result.Failure(DataError.Network.NO_INTERNET)
 }
 
+@Suppress("MagicNumber") // HTTP status codes
 @PublishedApi
 internal fun Int.toNetworkError(): DataError.Network = when (this) {
     404 -> DataError.Network.NOT_FOUND

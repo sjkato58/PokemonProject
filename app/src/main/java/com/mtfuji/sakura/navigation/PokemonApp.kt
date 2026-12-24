@@ -33,12 +33,13 @@ import com.mtfuji.sakura.feature.search.ui.searchRoute
 import kotlinx.coroutines.launch
 
 @Composable
-fun PokemonApp() {
+fun PokemonApp(modifier: Modifier = Modifier) {
     val navController = rememberNavController()
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
 
     Scaffold(
+        modifier = modifier,
         bottomBar = { PokemonBottomBar(navController) },
         snackbarHost = { SnackbarHost(snackbarHostState) },
         // Each screen's top app bar handles the status bar inset itself.

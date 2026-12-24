@@ -1,0 +1,9 @@
+# Applied to every module under :feature, together with that feature's own feature-<name>.yml.
+style:
+  ForbiddenImport:
+    active: true
+    imports:
+      - value: 'com.mtfuji.sakura.data.*'
+        reason: 'features use domain contracts, not data.'
+      - value: 'com.mtfuji.sakura.core.network.*'
+        reason: 'only data uses the network module.'

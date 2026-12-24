@@ -1,0 +1,9 @@
+# Applied to every module under :data.
+style:
+  ForbiddenImport:
+    active: true
+    imports:
+      - value: 'com.mtfuji.sakura.feature.*'
+        reason: 'data must not depend on features.'
+      - value: 'com.mtfuji.sakura.core.ui.*'
+        reason: 'data must not depend on UI.'

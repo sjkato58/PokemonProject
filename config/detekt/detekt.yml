@@ -1,0 +1,12 @@
+# Shared rules, on top of detekt's defaults. Layer rules are in the other files in this folder and are
+# picked by the pokemon.detekt convention plugin.
+naming:
+  FunctionNaming:
+    ignoreAnnotated: ['Composable']
+
+style:
+  MagicNumber:
+    # A named property already explains its number, for example the colours in Color.kt.
+    ignorePropertyDeclaration: true
+  UnusedPrivateMember:
+    ignoreAnnotated: ['Preview']

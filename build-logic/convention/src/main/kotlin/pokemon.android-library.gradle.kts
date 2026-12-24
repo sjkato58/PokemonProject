@@ -1,5 +1,6 @@
 plugins {
     id("com.android.library")
+    id("pokemon.detekt")
     id("pokemon.unit-test")
 }
 
